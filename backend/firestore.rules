@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Patient profile & subcollections (private to patient and assigned care team)
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /checkIns/{checkInId} {
+        allow read, create: if isOwner(userId);
+        allow update, delete: if isOwner(userId);
+      }
+
+      match /visits/{visitId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+
+      match /messages/{messageId} {
+        allow read, create: if isOwner(userId);
+      }
+
+      match /exerciseProgress/{exerciseId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /settings/{settingId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Public read-only care team directory & exercise catalog
+    match /therapists/{therapistId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+
+    match /plans/{planId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

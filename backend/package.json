@@ -1,0 +1,23 @@
+{
+  "name": "kinetic-physio-backend",
+  "version": "1.0.0",
+  "description": "Node.js Express + Firebase Firestore API for the Kinetic Physiotherapy app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node scripts/seed.js",
+    "check": "node --check src/server.js && node --check src/routes/api.js && node --check src/services/database.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.4.0",
+    "helmet": "^8.1.0"
+  }
+}
